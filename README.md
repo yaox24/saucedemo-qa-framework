@@ -6,7 +6,7 @@
 
 ## Project Purpose
 
-This project demonstrates a production-quality QA automation framework built as part of a portfolio for an **Automation Developer internship**. It covers end-to-end UI test automation for a real web application using industry-standard tools and design patterns.
+This project demonstrates a production-quality QA automation framework. It covers end-to-end UI test automation for a real web application using industry-standard tools and design patterns.
 
 The application under test is **[SauceDemo](https://www.saucedemo.com/)** — a demo e-commerce site maintained by Sauce Labs specifically for testing practice.
 
