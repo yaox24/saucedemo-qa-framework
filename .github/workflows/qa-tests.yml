@@ -1,0 +1,67 @@
+name: QA Automation Tests
+
+# ─── Trigger conditions ────────────────────────────────────────────────────────
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  # Allow manual runs from the GitHub Actions UI
+  workflow_dispatch:
+
+# ─── Jobs ─────────────────────────────────────────────────────────────────────
+jobs:
+  test:
+    name: Run Selenium + Cucumber Tests
+    runs-on: ubuntu-latest   # Free GitHub-hosted Linux runner
+
+    steps:
+
+      # 1. Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Set up Java 11 (matches the compiler version in pom.xml)
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'   # Eclipse Temurin (formerly AdoptOpenJDK)
+          cache: 'maven'            # Caches ~/.m2 to speed up subsequent runs
+
+      # 3. Install Google Chrome (needed by ChromeDriver / WebDriverManager)
+      - name: Install Google Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+
+      # 4. Run the test suite
+      #    -Dheadless=true  → overrides config.properties so Chrome runs headlessly
+      #    -B               → Maven "batch mode" (no progress bars, cleaner CI logs)
+      - name: Run Maven test suite
+        run: mvn test -B -Dheadless=true
+        env:
+          # Prevents "no display" errors on headless Linux runners
+          DISPLAY: ""
+
+      # 5. Upload HTML reports as a downloadable artifact
+      #    Available under Actions → run → Artifacts after the job finishes
+      - name: Upload test reports
+        if: always()   # Upload even when tests fail (so we can debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            test-output/ExtentReport.html
+            test-output/cucumber-report.html
+            test-output/screenshots/
+          retention-days: 14
+
+      # 6. Upload the JSON report separately (useful for badge generators)
+      - name: Upload Cucumber JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-json
+          path: test-output/cucumber-report.json
+          retention-days: 14

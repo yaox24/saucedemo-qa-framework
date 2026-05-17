@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+    TestNG Suite Configuration
+    Defines which test runners to include and sets suite-level parameters.
+    The 'browser' parameter can be overridden from the command line:
+        mvn test -Dbrowser=firefox
+-->
+<suite name="SauceDemo QA Suite" verbose="1" parallel="false">
+
+    <parameter name="browser" value="chrome"/>
+
+    <test name="E-Commerce UI Tests">
+        <classes>
+            <class name="runners.CucumberRunner"/>
+        </classes>
+    </test>
+
+</suite>
