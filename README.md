@@ -26,6 +26,13 @@ The application under test is **[SauceDemo](https://www.saucedemo.com/)** — a 
 | GitHub Actions          | —        | CI/CD pipeline (runs on every push/PR)           |
 
 ---
+## Automated UI Test Execution
+
+The framework automatically performs login, cart, checkout, and logout flows using Selenium WebDriver.
+
+![Automation Demo](assets/automation-demo.gif)
+
+--- 
 
 ## Project Structure
 
@@ -151,6 +158,11 @@ The pipeline is defined in `.github/workflows/qa-tests.yml` and triggers automat
 4. Runs `mvn test -Dheadless=true`
 5. Uploads `ExtentReport.html`, `cucumber-report.html`, and screenshots as downloadable artifacts (kept for 14 days)
 
+## CI/CD Pipeline
+
+Automated GitHub Actions workflow running Selenium test suites on every push and pull request.
+
+![GitHub Actions Pipeline](assets/github-actions-success.png)
 ---
 
 ## Design Patterns
