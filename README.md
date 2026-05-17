@@ -4,7 +4,7 @@
 
 ---
 
-## 📌 Project Purpose
+## Project Purpose
 
 This project demonstrates a production-quality QA automation framework built as part of a portfolio for an **Automation Developer internship**. It covers end-to-end UI test automation for a real web application using industry-standard tools and design patterns.
 
@@ -12,7 +12,7 @@ The application under test is **[SauceDemo](https://www.saucedemo.com/)** — a 
 
 ---
 
-## 🛠️ Tools & Technologies
+## Tools & Technologies
 
 | Tool / Library          | Version  | Purpose                                          |
 |-------------------------|----------|--------------------------------------------------|
@@ -27,7 +27,7 @@ The application under test is **[SauceDemo](https://www.saucedemo.com/)** — a 
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 saucedemo-qa-framework/
@@ -71,7 +71,7 @@ saucedemo-qa-framework/
 
 ---
 
-## 🧪 Test Scenarios Covered
+## Test Scenarios Covered
 
 ### Login (`login.feature`)
 | Tag        | Scenario                                         |
@@ -102,7 +102,7 @@ saucedemo-qa-framework/
 
 ---
 
-## ▶️ How to Run Locally
+## How to Run Locally
 
 ### Prerequisites
 - Java 11+
@@ -137,7 +137,7 @@ test-output/ExtentReport.html
 
 ---
 
-## ⚙️ CI/CD with GitHub Actions
+## CI/CD with GitHub Actions
 
 The pipeline is defined in `.github/workflows/qa-tests.yml` and triggers automatically on:
 - Every **push** to `main` or `develop`
@@ -153,7 +153,7 @@ The pipeline is defined in `.github/workflows/qa-tests.yml` and triggers automat
 
 ---
 
-## 🏗️ Design Patterns
+## Design Patterns
 
 - **Page Object Model (POM)** — each page is a class; tests never touch locators directly
 - **ThreadLocal WebDriver** — safe for parallel execution if needed
@@ -162,7 +162,7 @@ The pipeline is defined in `.github/workflows/qa-tests.yml` and triggers automat
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - **Phase 2: API testing** with RestAssured against [Fake Store API](https://fakestoreapi.com/)
 - **Parallel execution** by enabling parallel mode in `testng.xml`
@@ -171,8 +171,3 @@ The pipeline is defined in `.github/workflows/qa-tests.yml` and triggers automat
 - **Allure Reports** integration for richer dashboards
 - **Retry mechanism** for flaky tests using TestNG's `IRetryAnalyzer`
 
----
-
-## 👤 Author
-
-Built as a portfolio project targeting the **Automated Test Developer Co-op** role at Intact Financial.
